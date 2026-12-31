@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09251d">
+<title>Merry Christmas, Arsany</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@400;500;600;700;800&display=swap');
+:root{--green:#09251d;--green2:#12382b;--gold:#d8b76a;--cream:#f7f1df}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 35%,#1c4937 0%,var(--green) 62%,#04140f 100%);color:var(--cream);font-family:Manrope, sans-serif;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+.flake{position:absolute;top:-12px;color:#fff;opacity:.72;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.15}}
+.wrap{position:relative;z-index:2;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:35px 18px}
+.card{width:min(100%,650px);text-align:center;padding:clamp(28px,7vw,58px) clamp(20px,6vw,52px);border:1px solid rgba(216,183,106,.48);border-radius:26px;background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018));box-shadow:0 25px 90px #0007;position:relative;overflow:hidden}
+.card:before,.card:after{content:"✦";position:absolute;color:var(--gold);font-size:22px;opacity:.75}
+.card:before{top:22px;left:25px}.card:after{bottom:22px;right:25px}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-size:11px;font-weight:700}
+.tree{font-size:66px;line-height:1.3;margin:14px 0 4px;filter:drop-shadow(0 0 18px #d8b76a55)}
+h1{font-family:"DM Serif Display",serif;font-weight:400;font-size:clamp(48px,10vw,78px);line-height:.98;margin:12px 0;color:var(--gold);text-shadow:0 4px 30px #d8b76a22}
+.name{font-size:15px;letter-spacing:.22em;text-transform:uppercase;margin-top:20px;color:#fff}
+.intro{max-width:420px;margin:22px auto 28px;color:#d8e2d8;line-height:1.8;font-size:14px}
+button{border:1px solid var(--gold);background:var(--gold);color:#14251d;padding:14px 25px;border-radius:999px;font:800 13px Manrope,sans-serif;letter-spacing:.04em;cursor:pointer;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 24px #d8b76a44}
+.message{display:none;margin:28px auto 0;padding:24px 20px;border-top:1px solid #d8b76a66;animation:appear .6s ease;max-width:450px}
+.message.show{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.message h2{font:400 30px "DM Serif Display",serif;color:var(--gold);margin:0 0 12px}
+.message p{font-size:14px;line-height:1.9;color:#f2eee2;margin:8px 0}
+.sign{margin-top:18px!important;color:var(--gold)!important;font-weight:700;letter-spacing:.08em}
+.footer{font-size:10px;letter-spacing:.18em;color:#a8b9aa;margin-top:30px;text-transform:uppercase}
+.envelope-stage{margin:22px auto 4px;width:min(100%,330px);height:190px;position:relative;perspective:900px;display:flex;align-items:flex-end;justify-content:center}
+.envelope{position:relative;width:280px;height:160px;border:1px solid #d8b76a;border-radius:8px;background:linear-gradient(145deg,#ead7a1,#c49a4b);box-shadow:0 16px 35px #0005;cursor:pointer;overflow:visible;transition:transform .35s ease}
+.envelope:before{content:"";position:absolute;inset:0;background:linear-gradient(32deg,transparent 49.5%,#f4e5bf 50%,transparent 50.8%),linear-gradient(-32deg,transparent 49.5%,#e7d2a0 50%,transparent 50.8%);z-index:2;pointer-events:none}
+.flap{position:absolute;top:0;left:0;width:100%;height:100%;background:linear-gradient(145deg,#f3e3b9,#d6b66d);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .7s ease;z-index:4;border-radius:8px 8px 0 0}
+.seal{position:absolute;z-index:5;left:50%;top:49%;transform:translate(-50%,-50%);width:43px;height:43px;border-radius:50%;display:grid;place-items:center;background:#8e2928;color:#f9e9c5;border:2px solid #e4c982;font-size:19px;box-shadow:0 3px 9px #0004;transition:opacity .3s}
+.letter{position:absolute;z-index:1;left:15px;right:15px;bottom:10px;height:125px;border-radius:5px;background:#fff9e9;color:#31503b;display:flex;align-items:center;justify-content:center;flex-direction:column;padding:12px;box-shadow:0 2px 10px #0002;transform:translateY(0);transition:transform .8s ease .2s, z-index .1s .5s}
+.letter strong{font:400 22px "DM Serif Display",serif;color:#9b7131}.letter span{font-size:10px;letter-spacing:.12em;margin-top:7px}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}.envelope.open .seal{opacity:0}.envelope.open .letter{transform:translateY(-105px);z-index:6}
+.envelope-hint{font-size:11px;letter-spacing:.14em;color:var(--gold);margin:10px 0 0;text-transform:uppercase}
+@media(max-width:420px){.card{border-radius:20px}.tree{font-size:56px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="wrap">
+  <section class="card">
+    <div class="eyebrow">A little holiday surprise</div>
+    <div class="tree">🎄</div>
+    <h1>Merry<br>Christmas</h1>
+    <div class="name">ARSANY</div>
+    <p class="intro">A little holiday surprise is waiting inside. Tap the envelope to open it.</p>
+    <div class="envelope-stage">
+      <button class="envelope" id="envelope" type="button" aria-label="Open your Christmas letter">
+        <div class="letter"><strong>For Arsany</strong><span>A LITTLE CHRISTMAS NOTE</span></div>
+        <div class="flap"></div><div class="seal">✦</div>
+      </button>
+    </div>
+    <div class="envelope-hint" id="hint">TAP TO OPEN YOUR LETTER ✨</div>
+    <div class="message" id="message">
+      <h2>Wishing you a wonderful Christmas!</h2>
+      <p>May this season bring you peace, happiness, warm moments, and plenty of reasons to smile.</p>
+      <p>And may the coming year be full of new places to discover, exciting opportunities, and goals worth chasing.</p>
+      <p class="sign">Merry Christmas, Arsany! ⭐</p>
+    </div>
+    <div class="footer">Wishing you brighter days ahead</div>
+  </section>
+</main>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<42;i++){
+ const f=document.createElement('span'); f.className='flake'; f.textContent=Math.random()>.5?'❄':'·';
+ f.style.left=Math.random()*100+'%'; f.style.fontSize=(8+Math.random()*13)+'px';
+ f.style.animationDuration=(7+Math.random()*12)+'s'; f.style.animationDelay=(-Math.random()*18)+'s';
+ snow.appendChild(f);
+}
+document.getElementById('envelope').addEventListener('click',()=>{
+ const envelope=document.getElementById('envelope');
+ if(envelope.classList.contains('open')) return;
+ envelope.classList.add('open');
+ document.getElementById('hint').textContent='A LITTLE NOTE JUST FOR YOU';
+ setTimeout(()=>document.getElementById('message').classList.add('show'),650);
+});
+</script>
+</body>
+</html>
